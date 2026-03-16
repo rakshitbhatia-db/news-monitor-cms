@@ -3,15 +3,9 @@
 import { Article } from '@/lib/types';
 import { useApp } from '@/lib/store';
 import { formatDistanceToNow } from 'date-fns';
-import {
-  ExternalLink,
-  Copy,
-  Languages,
-  FileText,
-  MessageSquare,
-  X,
-} from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { useState } from 'react';
+import ArticleReader from './ArticleReader';
 
 const sourceColors: Record<string, string> = {
   A: 'bg-green-500', B: 'bg-blue-500', C: 'bg-purple-500', D: 'bg-pink-500',
@@ -29,7 +23,7 @@ function getSourceColor(name: string) {
 
 export default function ArticleCard({ article }: { article: Article }) {
   const { topics, setSelectedTopic } = useApp();
-  const [showPreview, setShowPreview] = useState(false);
+  const [showReader, setShowReader] = useState(false);
   const linkedTopic = topics.find((t) => t.id === article.topicId);
 
   return (
@@ -41,7 +35,7 @@ export default function ArticleCard({ article }: { article: Article }) {
             {/* Headline */}
             <h3
               className="font-semibold text-gray-900 text-[15px] leading-snug line-clamp-1 group-hover:text-orange-600 transition-colors cursor-pointer"
-              onClick={() => setShowPreview(true)}
+              onClick={() => setShowReader(true)}
             >
               {article.headline}
             </h3>
@@ -89,7 +83,10 @@ export default function ArticleCard({ article }: { article: Article }) {
           {/* Right: Thumbnail + View original */}
           <div className="flex flex-col items-end gap-1 shrink-0">
             {article.thumbnail && (
-              <div className="w-24 h-16 rounded-lg overflow-hidden bg-gray-100 relative">
+              <div
+                className="w-24 h-16 rounded-lg overflow-hidden bg-gray-100 relative cursor-pointer"
+                onClick={() => setShowReader(true)}
+              >
                 <img
                   src={article.thumbnail}
                   alt=""
@@ -114,36 +111,9 @@ export default function ArticleCard({ article }: { article: Article }) {
         </div>
       </div>
 
-      {/* Preview Modal */}
-      {showPreview && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-8" onClick={() => setShowPreview(false)}>
-          <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[80vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold text-gray-900">{article.headline}</h3>
-                <p className="text-xs text-gray-400 mt-1">{article.source.name} · {formatDistanceToNow(new Date(article.timestamp), { addSuffix: true })}</p>
-              </div>
-              <button onClick={() => setShowPreview(false)} className="p-1 rounded hover:bg-gray-100">
-                <X className="w-4 h-4 text-gray-400" />
-              </button>
-            </div>
-            <div className="p-5 overflow-y-auto max-h-[60vh]">
-              {article.thumbnail && <img src={article.thumbnail} alt="" className="w-full h-48 object-cover rounded-lg mb-4" />}
-              <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{article.content}</p>
-            </div>
-            <div className="p-4 border-t border-gray-100 flex gap-2">
-              <button onClick={() => navigator.clipboard.writeText(article.content)} className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">
-                <Copy className="w-3.5 h-3.5" /> Copy All
-              </button>
-              <button className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">
-                <Languages className="w-3.5 h-3.5" /> Translate
-              </button>
-              <button className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-orange-500 text-white rounded-lg hover:bg-orange-600 ml-auto">
-                <FileText className="w-3.5 h-3.5" /> Create DB Article
-              </button>
-            </div>
-          </div>
-        </div>
+      {/* Article Reader Panel */}
+      {showReader && (
+        <ArticleReader article={article} onClose={() => setShowReader(false)} />
       )}
     </>
   );
