@@ -287,7 +287,7 @@ let cachedData: {
   feedStats: { total: number; succeeded: number; failed: number; articles: number };
 } | null = null;
 let lastFetchTime = 0;
-const CACHE_TTL = 3 * 60 * 1000; // 3 minutes
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 export async function fetchAllFeeds(forceRefresh = false): Promise<typeof cachedData> {
   const now = Date.now();

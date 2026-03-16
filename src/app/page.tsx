@@ -24,7 +24,7 @@ export default function Home() {
     loading, error, feedStats,
     refresh: feedRefresh,
     fetchedAt,
-  } = useFeeds(3 * 60 * 1000);
+  } = useFeeds(5 * 60 * 1000);
 
   const lastRefresh = fetchedAt || new Date();
 
@@ -59,7 +59,7 @@ export default function Home() {
             {loading && topics.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full gap-3">
                 <div className="w-8 h-8 border-3 border-orange-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm text-gray-500">Fetching live news from {feedStats?.total || 77} sources...</p>
+                <p className="text-sm text-gray-500">Fetching live news from {feedStats?.total || 119} sources...</p>
               </div>
             ) : error && topics.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full gap-3">

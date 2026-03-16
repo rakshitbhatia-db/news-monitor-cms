@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useApp } from '@/lib/store';
+import { useTimeFilter } from '@/lib/time-filter';
 import { TimeFilter, ViewMode } from '@/lib/types';
 import {
   Search,
@@ -24,7 +25,7 @@ const timeOptions: { value: TimeFilter; label: string }[] = [
   { value: '1h', label: '1 hour' },
   { value: '3h', label: '3 hours' },
   { value: '24h', label: '24 hours' },
-  { value: 'custom', label: 'Custom' },
+  { value: 'custom', label: 'All' },
 ];
 
 const tabList: { id: ViewMode; label: string; icon: React.ElementType }[] = [
@@ -50,13 +51,43 @@ export default function Header() {
   const [showAddSource, setShowAddSource] = useState(false);
   const [newSourceUrl, setNewSourceUrl] = useState('');
 
-  const trendingCount = topics.filter(t => t.sourceCount >= 2).length;
-  const tabCounts: Record<ViewMode, number> = {
-    'trending': trendingCount,
-    'all-topics': topics.length,
-    'all-news': articles.length,
-    'all-media': media.length,
-  };
+  const filterByTime = useTimeFilter();
+
+  // Compute filtered counts that respect time filter, search, and source filters
+  const filteredCounts = useMemo(() => {
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = (text: string) => !searchQuery || text.toLowerCase().includes(q);
+
+    const filteredTopics = topics.filter((t) => {
+      if (!filterByTime(t.lastUpdated, timeFilter)) return false;
+      if (searchQuery && !matchesSearch(t.title) && !matchesSearch(t.summary)) return false;
+      if (selectedSources.length > 0 && !t.sources.some((s) => selectedSources.includes(s.id))) return false;
+      return true;
+    });
+
+    const filteredArticles = articles.filter((a) => {
+      if (!filterByTime(a.timestamp, timeFilter)) return false;
+      if (searchQuery && !matchesSearch(a.headline) && !matchesSearch(a.content)) return false;
+      if (selectedSources.length > 0 && !selectedSources.includes(a.source.id)) return false;
+      return true;
+    });
+
+    const filteredMedia = media.filter((m) => {
+      if (!filterByTime(m.timestamp, timeFilter)) return false;
+      if (searchQuery && !matchesSearch(m.caption)) return false;
+      if (selectedSources.length > 0 && !selectedSources.includes(m.source.id)) return false;
+      return true;
+    });
+
+    return {
+      'trending': filteredTopics.filter(t => t.sourceCount >= 2).length,
+      'all-topics': filteredTopics.length,
+      'all-news': filteredArticles.length,
+      'all-media': filteredMedia.length,
+    } as Record<ViewMode, number>;
+  }, [topics, articles, media, timeFilter, searchQuery, selectedSources, filterByTime]);
+
+  const activeTimeLabel = timeOptions.find(o => o.value === timeFilter)?.label || '24 hours';
 
   const toggleSource = (id: string) => {
     setSelectedSources(
@@ -88,12 +119,17 @@ export default function Header() {
               <span className={`ml-0.5 text-xs px-1.5 py-0.5 rounded-full min-w-[20px] text-center ${
                 active ? 'bg-orange-100 text-orange-700' : 'bg-gray-100 text-gray-500'
               }`}>
-                {tabCounts[tab.id]}
+                {filteredCounts[tab.id]}
               </span>
             </button>
           );
         })}
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          {timeFilter !== '24h' && timeFilter !== 'custom' && (
+            <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-medium">
+              Last {activeTimeLabel}
+            </span>
+          )}
           <Clock className="w-5 h-5 text-gray-300" />
         </div>
       </div>
@@ -121,11 +157,15 @@ export default function Header() {
         <div className="relative">
           <button
             onClick={() => setShowTimeFilter(!showTimeFilter)}
-            className="flex items-center gap-1.5 px-3 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+            className={`flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg ${
+              timeFilter !== '24h' && timeFilter !== 'custom'
+                ? 'border-orange-200 bg-orange-50 text-orange-700'
+                : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+            }`}
           >
-            <Clock className="w-4 h-4 text-gray-400" />
-            Time Filter
-            <ChevronDown className="w-3 h-3 text-gray-400" />
+            <Clock className="w-4 h-4" />
+            {timeFilter === 'custom' ? 'All Time' : `Last ${activeTimeLabel}`}
+            <ChevronDown className="w-3 h-3" />
           </button>
           {showTimeFilter && (
             <div className="absolute left-0 top-full mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-xl z-50 py-1">
@@ -137,7 +177,7 @@ export default function Header() {
                     timeFilter === opt.value ? 'text-orange-600 font-medium bg-orange-50' : 'text-gray-700'
                   }`}
                 >
-                  Last {opt.label}
+                  {opt.value === 'custom' ? 'All Time' : `Last ${opt.label}`}
                 </button>
               ))}
             </div>
@@ -192,6 +232,8 @@ export default function Header() {
             <Clock className="w-3 h-3" />
             Updated {formatDistanceToNow(lastRefresh, { addSuffix: false })} ago
           </span>
+          <span className="text-xs text-gray-300">•</span>
+          <span className="text-xs text-gray-400">Auto-refresh: 5 min</span>
           <button
             onClick={refresh}
             disabled={loading}
