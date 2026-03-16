@@ -9,11 +9,17 @@ export interface FeedSource {
 }
 
 // Comprehensive list of Indian & international news RSS feeds
+// Sources from: Global EOD News Sources Listing
 export const feedSources: FeedSource[] = [
   // ===== AGENCIES =====
   { id: 'pti', name: 'PTI', type: 'Agency', category: 'National', feedUrl: 'https://news.google.com/rss/search?q=site:ptinews.com&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://ptinews.com', language: 'en' },
   { id: 'ani-national', name: 'ANI - National', type: 'Agency', category: 'National', feedUrl: 'https://news.google.com/rss/search?q=source:ANI+India&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://aninews.in', language: 'en' },
   { id: 'reuters-india', name: 'Reuters India', type: 'Agency', category: 'International', feedUrl: 'https://news.google.com/rss/search?q=source:Reuters+India&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://reuters.com', language: 'en' },
+  { id: 'ap', name: 'AP News', type: 'Agency', category: 'International', feedUrl: 'https://news.google.com/rss/search?q=source:AP&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://apnews.com', language: 'en' },
+  { id: 'afp', name: 'AFP', type: 'Agency', category: 'International', feedUrl: 'https://news.google.com/rss/search?q=source:AFP&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://www.afp.com', language: 'en' },
+  { id: 'ians', name: 'IANS', type: 'Agency', category: 'National', feedUrl: 'https://news.google.com/rss/search?q=source:IANS+India&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://ians.in', language: 'en' },
+  { id: 'xinhua', name: 'Xinhua News Agency', type: 'Agency', category: 'International', feedUrl: 'https://news.google.com/rss/search?q=source:Xinhua&hl=en&gl=US&ceid=US:en', siteUrl: 'https://english.news.cn', language: 'en' },
+  { id: 'tass', name: 'TASS', type: 'Agency', category: 'International', feedUrl: 'https://tass.com/rss/v2.xml', siteUrl: 'https://tass.com', language: 'en' },
 
   // ===== MAJOR NATIONAL - ENGLISH =====
   { id: 'ndtv-top', name: 'NDTV - Top Stories', type: 'Website', category: 'National', feedUrl: 'https://feeds.feedburner.com/ndtvnews-top-stories', siteUrl: 'https://ndtv.com', language: 'en' },
@@ -76,24 +82,63 @@ export const feedSources: FeedSource[] = [
   { id: 'thewire', name: 'The Wire', type: 'Website', category: 'National', feedUrl: 'https://thewire.in/feed', siteUrl: 'https://thewire.in', language: 'en' },
   { id: 'news18', name: 'News18', type: 'Website', category: 'National', feedUrl: 'https://www.news18.com/commonfeeds/v1/eng/rss/india.xml', siteUrl: 'https://news18.com', language: 'en' },
   { id: 'zee-top', name: 'Zee News - Top', type: 'Website', category: 'National', feedUrl: 'https://zeenews.india.com/rss/india-national-news.xml', siteUrl: 'https://zeenews.india.com', language: 'en' },
+  { id: 'abp-news', name: 'ABP News', type: 'Website', category: 'National', feedUrl: 'https://news.google.com/rss/search?q=site:news.abplive.com&hl=en-IN&gl=IN&ceid=IN:en', siteUrl: 'https://news.abplive.com', language: 'en' },
+  { id: 'theprint', name: 'The Print', type: 'Website', category: 'National', feedUrl: 'https://theprint.in/feed/', siteUrl: 'https://theprint.in', language: 'en' },
+  { id: 'businessstandard-top', name: 'Business Standard - Top', type: 'Website', category: 'Business', feedUrl: 'https://www.business-standard.com/rss/home_page_top_stories.rss', siteUrl: 'https://business-standard.com', language: 'en' },
+  { id: 'businessstandard-markets', name: 'Business Standard - Markets', type: 'Website', category: 'Business', feedUrl: 'https://www.business-standard.com/rss/markets-106.rss', siteUrl: 'https://business-standard.com', language: 'en' },
+  { id: 'moneycontrol-top', name: 'Moneycontrol - Top', type: 'Website', category: 'Business', feedUrl: 'https://www.moneycontrol.com/rss/latestnews.xml', siteUrl: 'https://moneycontrol.com', language: 'en' },
+  { id: 'moneycontrol-markets', name: 'Moneycontrol - Markets', type: 'Website', category: 'Business', feedUrl: 'https://www.moneycontrol.com/rss/marketreports.xml', siteUrl: 'https://moneycontrol.com', language: 'en' },
+  { id: 'cnbc-tv18', name: 'CNBCTV18', type: 'Website', category: 'Business', feedUrl: 'https://www.cnbctv18.com/commonfeeds/v1/cne/rss/most-popular.xml', siteUrl: 'https://cnbctv18.com', language: 'en' },
 
   // ===== HINDI NEWS =====
   { id: 'db-national', name: 'Dainik Bhaskar - National', type: 'ePaper', category: 'National', feedUrl: 'https://www.bhaskar.com/rss-feed/1061/', siteUrl: 'https://dainikbhaskar.com', language: 'hi' },
+  { id: 'db-business', name: 'Dainik Bhaskar - Business', type: 'ePaper', category: 'Business', feedUrl: 'https://www.bhaskar.com/rss-feed/1034/', siteUrl: 'https://dainikbhaskar.com', language: 'hi' },
+  { id: 'db-sports', name: 'Dainik Bhaskar - Sports', type: 'ePaper', category: 'Sports', feedUrl: 'https://www.bhaskar.com/rss-feed/1067/', siteUrl: 'https://dainikbhaskar.com', language: 'hi' },
   { id: 'navbharat', name: 'Navbharat Times', type: 'ePaper', category: 'National', feedUrl: 'https://navbharattimes.indiatimes.com/rssfeedsdefault.cms', siteUrl: 'https://navbharattimes.indiatimes.com', language: 'hi' },
   { id: 'aajtak', name: 'Aaj Tak', type: 'Website', category: 'National', feedUrl: 'https://www.aajtak.in/rss/india', siteUrl: 'https://aajtak.in', language: 'hi' },
+  { id: 'aajtak-world', name: 'Aaj Tak - World', type: 'Website', category: 'International', feedUrl: 'https://www.aajtak.in/rss/world', siteUrl: 'https://aajtak.in', language: 'hi' },
+  { id: 'aajtak-business', name: 'Aaj Tak - Business', type: 'Website', category: 'Business', feedUrl: 'https://www.aajtak.in/rss/business', siteUrl: 'https://aajtak.in', language: 'hi' },
   { id: 'amarujala', name: 'Amar Ujala', type: 'ePaper', category: 'National', feedUrl: 'https://www.amarujala.com/rss/india-news.xml', siteUrl: 'https://amarujala.com', language: 'hi' },
+  { id: 'jansatta', name: 'Jansatta', type: 'ePaper', category: 'National', feedUrl: 'https://www.jansatta.com/feed/', siteUrl: 'https://jansatta.com', language: 'hi' },
+  { id: 'livehindustan', name: 'Live Hindustan', type: 'ePaper', category: 'National', feedUrl: 'https://feed.livehindustan.com/rss/3127', siteUrl: 'https://livehindustan.com', language: 'hi' },
 
   // ===== INTERNATIONAL =====
   { id: 'bbc-top', name: 'BBC News - Top', type: 'Website', category: 'International', feedUrl: 'https://feeds.bbci.co.uk/news/rss.xml', siteUrl: 'https://bbc.com/news', language: 'en' },
   { id: 'bbc-world', name: 'BBC News - World', type: 'Website', category: 'International', feedUrl: 'https://feeds.bbci.co.uk/news/world/rss.xml', siteUrl: 'https://bbc.com/news', language: 'en' },
   { id: 'bbc-asia', name: 'BBC News - Asia', type: 'Website', category: 'International', feedUrl: 'https://feeds.bbci.co.uk/news/world/asia/rss.xml', siteUrl: 'https://bbc.com/news', language: 'en' },
+  { id: 'bbc-business', name: 'BBC News - Business', type: 'Website', category: 'Business', feedUrl: 'https://feeds.bbci.co.uk/news/business/rss.xml', siteUrl: 'https://bbc.com/news', language: 'en' },
+  { id: 'bbc-sports', name: 'BBC Sports', type: 'Website', category: 'Sports', feedUrl: 'https://feeds.bbci.co.uk/sport/rss.xml', siteUrl: 'https://bbc.com/sport', language: 'en' },
   { id: 'aljazeera', name: 'Al Jazeera', type: 'Website', category: 'International', feedUrl: 'https://www.aljazeera.com/xml/rss/all.xml', siteUrl: 'https://aljazeera.com', language: 'en' },
   { id: 'guardian-world', name: 'The Guardian - World', type: 'Website', category: 'International', feedUrl: 'https://www.theguardian.com/world/rss', siteUrl: 'https://theguardian.com', language: 'en' },
   { id: 'nyt-world', name: 'New York Times - World', type: 'Website', category: 'International', feedUrl: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', siteUrl: 'https://nytimes.com', language: 'en' },
+  { id: 'nyt-business', name: 'New York Times - Business', type: 'Website', category: 'Business', feedUrl: 'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', siteUrl: 'https://nytimes.com', language: 'en' },
+  { id: 'wapo', name: 'Washington Post', type: 'Website', category: 'International', feedUrl: 'https://feeds.washingtonpost.com/rss/world', siteUrl: 'https://washingtonpost.com', language: 'en' },
+  { id: 'bloomberg-top', name: 'Bloomberg', type: 'Website', category: 'Business', feedUrl: 'https://news.google.com/rss/search?q=source:Bloomberg&hl=en&gl=US&ceid=US:en', siteUrl: 'https://bloomberg.com', language: 'en' },
+  { id: 'cnn-top', name: 'CNN - Top', type: 'Website', category: 'International', feedUrl: 'http://rss.cnn.com/rss/edition.rss', siteUrl: 'https://cnn.com', language: 'en' },
+  { id: 'cnn-world', name: 'CNN - World', type: 'Website', category: 'International', feedUrl: 'http://rss.cnn.com/rss/edition_world.rss', siteUrl: 'https://cnn.com', language: 'en' },
+  { id: 'dailymail', name: 'Daily Mail', type: 'Website', category: 'International', feedUrl: 'https://www.dailymail.co.uk/articles.rss', siteUrl: 'https://dailymail.co.uk', language: 'en' },
+  { id: 'france24', name: 'France 24', type: 'Website', category: 'International', feedUrl: 'https://www.france24.com/en/rss', siteUrl: 'https://france24.com', language: 'en' },
+  { id: 'timesofisrael', name: 'Times of Israel', type: 'Website', category: 'International', feedUrl: 'https://www.timesofisrael.com/feed/', siteUrl: 'https://timesofisrael.com', language: 'en' },
+  { id: 'gulfnews', name: 'Gulf News', type: 'Website', category: 'International', feedUrl: 'https://gulfnews.com/rss', siteUrl: 'https://gulfnews.com', language: 'en' },
+  { id: 'economist', name: 'The Economist', type: 'Website', category: 'International', feedUrl: 'https://www.economist.com/international/rss.xml', siteUrl: 'https://economist.com', language: 'en' },
+  { id: 'rt', name: 'RT', type: 'Website', category: 'International', feedUrl: 'https://www.rt.com/rss/news/', siteUrl: 'https://rt.com', language: 'en' },
+
+  // ===== SOUTH ASIA & NEIGHBOURS =====
+  { id: 'dawn', name: 'Dawn - Pakistan', type: 'Website', category: 'International', feedUrl: 'https://www.dawn.com/feeds/home', siteUrl: 'https://dawn.com', language: 'en' },
+  { id: 'geo-pakistan', name: 'Geo News - Pakistan', type: 'Website', category: 'International', feedUrl: 'https://www.geo.tv/rss/1/0', siteUrl: 'https://geo.tv', language: 'en' },
+  { id: 'dhaka-tribune', name: 'Dhaka Tribune', type: 'Website', category: 'International', feedUrl: 'https://www.dhakatribune.com/feed', siteUrl: 'https://dhakatribune.com', language: 'en' },
+  { id: 'scmp', name: 'South China Morning Post', type: 'Website', category: 'International', feedUrl: 'https://www.scmp.com/rss/91/feed', siteUrl: 'https://scmp.com', language: 'en' },
+  { id: 'globaltimes', name: 'Global Times - China', type: 'Website', category: 'International', feedUrl: 'https://www.globaltimes.cn/rss/outbrain.xml', siteUrl: 'https://globaltimes.cn', language: 'en' },
+  { id: 'bangkokpost', name: 'Bangkok Post', type: 'Website', category: 'International', feedUrl: 'https://search.bangkokpost.com/rss/data/topstories.xml', siteUrl: 'https://bangkokpost.com', language: 'en' },
+  { id: 'dailymirror-lk', name: 'Daily Mirror - Sri Lanka', type: 'Website', category: 'International', feedUrl: 'https://www.dailymirror.lk/RSS_Feeds/breaking-news/108', siteUrl: 'https://dailymirror.lk', language: 'en' },
+  { id: 'irna', name: 'IRNA - Iran', type: 'Website', category: 'International', feedUrl: 'https://en.irna.ir/rss', siteUrl: 'https://en.irna.ir', language: 'en' },
+  { id: 'presstv', name: 'Press TV - Iran', type: 'Website', category: 'International', feedUrl: 'https://www.presstv.ir/RSS', siteUrl: 'https://presstv.ir', language: 'en' },
 
   // ===== SPORTS SPECIFIC =====
+  { id: 'espn-top', name: 'ESPN - Top', type: 'Website', category: 'Sports', feedUrl: 'https://www.espn.com/espn/rss/news', siteUrl: 'https://espn.com', language: 'en' },
   { id: 'espn-cricket', name: 'ESPNCricinfo', type: 'Website', category: 'Sports', feedUrl: 'https://www.espncricinfo.com/rss/content/story/feeds/0.xml', siteUrl: 'https://espncricinfo.com', language: 'en' },
   { id: 'cricbuzz', name: 'Cricbuzz', type: 'Website', category: 'Sports', feedUrl: 'https://www.cricbuzz.com/rss/cb-top', siteUrl: 'https://cricbuzz.com', language: 'en' },
+  { id: 'cricket-au', name: 'Cricket Australia', type: 'Website', category: 'Sports', feedUrl: 'https://news.google.com/rss/search?q=source:cricket.com.au&hl=en&gl=AU&ceid=AU:en', siteUrl: 'https://cricket.com.au', language: 'en' },
 
   // ===== TECH SPECIFIC =====
   { id: 'gadgets360', name: 'Gadgets 360', type: 'Website', category: 'Technology', feedUrl: 'https://feeds.feedburner.com/gadgets360-latest', siteUrl: 'https://gadgets360.com', language: 'en' },
