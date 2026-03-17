@@ -62,4 +62,4 @@ export interface Topic {
 
 export type TimeFilter = '15m' | '30m' | '1h' | '3h' | '24h' | 'custom';
 
-export type ViewMode = 'all-topics' | 'trending' | 'all-news' | 'all-media';
+export type ViewMode = 'all-topics' | 'trending' | 'all-news' | 'all-media' | 'source-management';

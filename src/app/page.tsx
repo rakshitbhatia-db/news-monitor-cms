@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { AppContext } from '@/lib/store';
 import { ViewMode, TimeFilter, Topic } from '@/lib/types';
+import { DeskId } from '@/lib/desks';
 import { useFeeds } from '@/lib/use-feeds';
 import Sidebar from '@/components/shared/Sidebar';
 import Header from '@/components/shared/Header';
@@ -11,6 +12,7 @@ import TrendingView from '@/components/TrendingView';
 import AllNewsView from '@/components/AllNewsView';
 import AllMediaView from '@/components/AllMediaView';
 import TopicDetail from '@/components/TopicDetail';
+import SourceManagementView from '@/components/SourceManagementView';
 
 export default function Home() {
   const [view, setView] = useState<ViewMode>('trending');
@@ -18,6 +20,7 @@ export default function Home() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('24h');
   const [selectedSources, setSelectedSources] = useState<string[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+  const [selectedDesk, setSelectedDesk] = useState<DeskId>('all');
 
   const {
     topics, articles, media, sources,
@@ -35,6 +38,7 @@ export default function Home() {
       case 'trending': return <TrendingView />;
       case 'all-news': return <AllNewsView />;
       case 'all-media': return <AllMediaView />;
+      case 'source-management': return <SourceManagementView />;
     }
   };
 
@@ -42,6 +46,7 @@ export default function Home() {
     <AppContext.Provider
       value={{
         view, setView,
+        selectedDesk, setSelectedDesk,
         searchQuery, setSearchQuery,
         timeFilter, setTimeFilter,
         selectedSources, setSelectedSources,

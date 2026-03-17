@@ -3,7 +3,9 @@
 import { useState, useMemo } from 'react';
 import { useApp } from '@/lib/store';
 import { useTimeFilter } from '@/lib/time-filter';
+import { getDeskSourceIds } from '@/lib/desks';
 import { TimeFilter, ViewMode } from '@/lib/types';
+import SourceFilterDropdown from './SourceFilterDropdown';
 import {
   Search,
   Filter,
@@ -41,6 +43,7 @@ export default function Header() {
     searchQuery, setSearchQuery,
     timeFilter, setTimeFilter,
     selectedSources, setSelectedSources,
+    selectedDesk,
     lastRefresh, refresh,
     sources, loading,
     topics, articles, media,
@@ -52,6 +55,7 @@ export default function Header() {
   const [newSourceUrl, setNewSourceUrl] = useState('');
 
   const filterByTime = useTimeFilter();
+  const deskSourceIds = useMemo(() => getDeskSourceIds(selectedDesk), [selectedDesk]);
 
   // Compute filtered counts that respect time filter, search, and source filters
   const filteredCounts = useMemo(() => {
@@ -59,6 +63,7 @@ export default function Header() {
     const matchesSearch = (text: string) => !searchQuery || text.toLowerCase().includes(q);
 
     const filteredTopics = topics.filter((t) => {
+      if (!t.sources.some(s => deskSourceIds.has(s.id))) return false;
       if (!filterByTime(t.lastUpdated, timeFilter)) return false;
       if (searchQuery && !matchesSearch(t.title) && !matchesSearch(t.summary)) return false;
       if (selectedSources.length > 0 && !t.sources.some((s) => selectedSources.includes(s.id))) return false;
@@ -66,6 +71,7 @@ export default function Header() {
     });
 
     const filteredArticles = articles.filter((a) => {
+      if (!deskSourceIds.has(a.source.id)) return false;
       if (!filterByTime(a.timestamp, timeFilter)) return false;
       if (searchQuery && !matchesSearch(a.headline) && !matchesSearch(a.content)) return false;
       if (selectedSources.length > 0 && !selectedSources.includes(a.source.id)) return false;
@@ -73,6 +79,7 @@ export default function Header() {
     });
 
     const filteredMedia = media.filter((m) => {
+      if (!deskSourceIds.has(m.source.id)) return false;
       if (!filterByTime(m.timestamp, timeFilter)) return false;
       if (searchQuery && !matchesSearch(m.caption)) return false;
       if (selectedSources.length > 0 && !selectedSources.includes(m.source.id)) return false;
@@ -85,7 +92,7 @@ export default function Header() {
       'all-news': filteredArticles.length,
       'all-media': filteredMedia.length,
     } as Record<ViewMode, number>;
-  }, [topics, articles, media, timeFilter, searchQuery, selectedSources, filterByTime]);
+  }, [topics, articles, media, timeFilter, searchQuery, selectedSources, filterByTime, deskSourceIds]);
 
   const activeTimeLabel = timeOptions.find(o => o.value === timeFilter)?.label || '24 hours';
 
@@ -203,21 +210,12 @@ export default function Header() {
             )}
           </button>
           {showSourceFilter && (
-            <div className="absolute right-0 top-full mt-1 w-72 bg-white border border-gray-200 rounded-xl shadow-xl z-50 max-h-96 overflow-hidden">
-              <div className="p-3 border-b border-gray-100 flex items-center justify-between">
-                <span className="text-sm font-semibold text-gray-900">Filter Sources</span>
-                <button onClick={() => setSelectedSources([])} className="text-xs text-orange-600 hover:text-orange-700">Clear all</button>
-              </div>
-              <div className="max-h-64 overflow-y-auto p-2">
-                {sources.map((src) => (
-                  <label key={src.id} className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-gray-50 cursor-pointer">
-                    <input type="checkbox" checked={selectedSources.includes(src.id)} onChange={() => toggleSource(src.id)} className="w-3.5 h-3.5 rounded border-gray-300 text-orange-600 focus:ring-orange-500" />
-                    <span className="text-sm text-gray-700">{src.name}</span>
-                    <span className="text-xs text-gray-400 ml-auto">{src.type}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+            <SourceFilterDropdown
+              deskSourceIds={deskSourceIds}
+              selectedSources={selectedSources}
+              setSelectedSources={setSelectedSources}
+              onClose={() => setShowSourceFilter(false)}
+            />
           )}
         </div>
 

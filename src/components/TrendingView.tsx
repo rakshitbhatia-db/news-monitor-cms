@@ -1,15 +1,19 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useApp } from '@/lib/store';
 import { useTimeFilter } from '@/lib/time-filter';
+import { getDeskSourceIds } from '@/lib/desks';
 import TopicCard from './TopicCard';
 
 export default function TrendingView() {
-  const { topics, searchQuery, selectedSources, timeFilter } = useApp();
+  const { topics, searchQuery, selectedSources, timeFilter, selectedDesk } = useApp();
   const filterByTime = useTimeFilter();
+  const deskSourceIds = useMemo(() => getDeskSourceIds(selectedDesk), [selectedDesk]);
 
   const filtered = topics
     .filter((t) => {
+      if (!t.sources.some(s => deskSourceIds.has(s.id))) return false;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         if (!t.title.toLowerCase().includes(q) && !t.summary.toLowerCase().includes(q)) return false;

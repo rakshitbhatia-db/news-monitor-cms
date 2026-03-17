@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from 'react';
 import { ViewMode, TimeFilter, Topic, Article, MediaItem, Source } from './types';
+import { DeskId } from './desks';
 
 export interface AppState {
   // Navigation
@@ -9,6 +10,8 @@ export interface AppState {
   setView: (v: ViewMode) => void;
   selectedTopic: Topic | null;
   setSelectedTopic: (t: Topic | null) => void;
+  selectedDesk: DeskId;
+  setSelectedDesk: (d: DeskId) => void;
 
   // Filters
   searchQuery: string;

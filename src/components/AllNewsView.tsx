@@ -1,15 +1,19 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useApp } from '@/lib/store';
 import { useTimeFilter } from '@/lib/time-filter';
+import { getDeskSourceIds } from '@/lib/desks';
 import ArticleCard from './ArticleCard';
 
 export default function AllNewsView() {
-  const { articles, topics, searchQuery, selectedSources, timeFilter } = useApp();
+  const { articles, topics, searchQuery, selectedSources, timeFilter, selectedDesk } = useApp();
   const filterByTime = useTimeFilter();
+  const deskSourceIds = useMemo(() => getDeskSourceIds(selectedDesk), [selectedDesk]);
 
   const filtered = articles
     .filter((a) => {
+      if (!deskSourceIds.has(a.source.id)) return false;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         if (

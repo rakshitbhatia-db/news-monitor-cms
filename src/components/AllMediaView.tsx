@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '@/lib/store';
 import { useTimeFilter } from '@/lib/time-filter';
+import { getDeskSourceIds } from '@/lib/desks';
 import { MediaItem } from '@/lib/types';
 import {
   ChevronLeft,
@@ -15,12 +16,14 @@ import {
 } from 'lucide-react';
 
 export default function AllMediaView() {
-  const { media, topics, searchQuery, selectedSources, timeFilter, setSelectedTopic } = useApp();
+  const { media, topics, searchQuery, selectedSources, timeFilter, selectedDesk, setSelectedTopic } = useApp();
   const filterByTime = useTimeFilter();
+  const deskSourceIds = useMemo(() => getDeskSourceIds(selectedDesk), [selectedDesk]);
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
 
   const filtered = media
     .filter((m) => {
+      if (!deskSourceIds.has(m.source.id)) return false;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         if (!m.caption.toLowerCase().includes(q)) return false;
